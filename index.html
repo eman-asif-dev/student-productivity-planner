@@ -1,0 +1,875 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090d18">
+
+    <title>NEXORA | Student Productivity</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- REGISTRATION AND LOGIN -->
+
+<div id="authView" class="auth-shell">
+
+    <div class="auth-brand">
+        <div class="brand-mark">N</div>
+        <span>NEXORA</span>
+    </div>
+
+    <div class="auth-card">
+
+        <div class="eyebrow">
+            YOUR PERSONAL PRODUCTIVITY SPACE
+        </div>
+
+        <h1 id="authTitle">
+            Create your account<span>.</span>
+        </h1>
+
+        <p class="muted" id="authSubtitle">
+            A calmer way to plan, focus and make progress.
+        </p>
+
+        <div class="auth-tabs">
+
+            <button class="auth-tab active"
+                    id="showRegister" type="button">
+                Register
+            </button>
+
+            <button class="auth-tab"
+                    id="showLogin" type="button">
+                Login
+            </button>
+
+        </div>
+
+        <form id="registerForm" class="auth-form">
+
+            <label for="fullName">Full Name</label>
+            <input id="fullName" type="text"
+                   placeholder="Your name"
+                   maxlength="50" required>
+
+            <label for="regUsername">Username</label>
+            <input id="regUsername" type="text"
+                   placeholder="Choose a unique username"
+                   minlength="3" maxlength="20"
+                   pattern="[A-Za-z0-9_]+" required>
+
+            <small class="hint">
+                3–20 characters. Letters, numbers and underscore only.
+            </small>
+
+            <label for="regPassword">Password</label>
+            <input id="regPassword" type="password"
+                   placeholder="Create a strong password"
+                   required>
+
+            <div class="password-rules">
+                <span>✓ At least 8 characters</span>
+                <span>✓ One uppercase + one lowercase</span>
+                <span>✓ At least one number</span>
+                <span>✓ 1–2 symbols (e.g. ! @ #)</span>
+            </div>
+
+            <button class="primary-btn full" type="submit">
+                Create account →
+            </button>
+
+        </form>
+
+        <form id="loginForm" class="auth-form hidden">
+
+            <label for="loginUsername">Username</label>
+            <input id="loginUsername" type="text"
+                   placeholder="Your username" required>
+
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password"
+                   placeholder="Your password" required>
+
+            <button class="primary-btn full" type="submit">
+                Login to NEXORA →
+            </button>
+
+        </form>
+
+        <p id="authMessage" class="form-message"></p>
+
+        <p class="auth-foot">
+            Designed for focus. Built for progress.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN DASHBOARD -->
+
+<div id="appView" class="app-shell hidden">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <a class="brand" href="#">
+            <span class="brand-mark">N</span>
+            <span>NEXORA</span>
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+
+        <nav class="nav-menu">
+
+            <button class="nav-link active" data-page="overview">
+                ◫ Overview
+            </button>
+
+            <button class="nav-link" data-page="tasks">
+                ✓ Task Manager
+            </button>
+
+            <button class="nav-link" data-page="progress">
+                ↗ Progress
+            </button>
+
+            <button class="nav-link" data-page="routine">
+                ▦ Routine & Study
+            </button>
+
+            <button class="nav-link" data-page="profile">
+                ◎ My Profile
+            </button>
+
+            <button class="nav-link" data-page="notepad">
+                ▤ Notepad
+            </button>
+
+            <button class="nav-link" data-page="reminders">
+                ◷ Reminders
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="mini-user">
+                <div class="avatar small" id="sideAvatar">N</div>
+
+                <div>
+                    <strong id="sideName">Student</strong>
+                    <small id="sideUsername">@student</small>
+                </div>
+            </div>
+
+            <button class="logout-btn" id="logoutBtn">
+                ↪ Log out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-area">
+
+        <header class="topbar">
+
+            <div>
+                <div class="eyebrow" id="pageEyebrow">
+                    YOUR SPACE
+                </div>
+
+                <h2 id="pageTitle">Overview</h2>
+            </div>
+
+            <div class="top-actions">
+
+                <span class="today-chip" id="todayLabel"></span>
+
+                <button class="icon-btn"
+                        id="enableNotifications"
+                        title="Enable notifications">
+                    ♧
+                </button>
+
+                <div class="avatar" id="topAvatar">N</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- OVERVIEW PAGE -->
+
+        <section class="page active" id="page-overview">
+
+            <div class="welcome-panel">
+
+                <div>
+                    <div class="eyebrow">YOUR DAILY SPACE</div>
+
+                    <h1>
+                        Welcome back,
+                        <span id="welcomeName">Student</span>.
+                    </h1>
+
+                    <p>
+                        Small steps every day lead to meaningful progress.
+                    </p>
+                </div>
+
+                <div class="welcome-orb">
+                    <span>✦</span>
+                </div>
+
+            </div>
+
+
+            <div class="stat-grid">
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Tasks Today</span>
+                        <span class="stat-icon purple">▤</span>
+                    </div>
+
+                    <strong id="statTotal">0</strong>
+                    <small>Scheduled tasks</small>
+                </article>
+
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Completed</span>
+                        <span class="stat-icon green">✓</span>
+                    </div>
+
+                    <strong id="statCompleted">0</strong>
+                    <small>Tasks finished</small>
+                </article>
+
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Pending</span>
+                        <span class="stat-icon blue">◷</span>
+                    </div>
+
+                    <strong id="statPending">0</strong>
+                    <small>Still on your list</small>
+                </article>
+
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Overdue</span>
+                        <span class="stat-icon orange">!</span>
+                    </div>
+
+                    <strong id="statOverdue">0</strong>
+                    <small>Need your attention</small>
+                </article>
+
+            </div>
+
+
+            <div class="content-grid">
+
+                <article class="panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <div class="eyebrow">STAY ON TRACK</div>
+                            <h3>Today's Tasks</h3>
+                        </div>
+
+                        <button class="text-btn" data-goto="tasks">
+                            View all →
+                        </button>
+
+                    </div>
+
+                    <div id="overviewTaskList"
+                         class="compact-list empty-state">
+                        No tasks yet. Add your first task.
+                    </div>
+
+                </article>
+
+
+                <article class="panel focus-panel">
+
+                    <div class="eyebrow">YOUR MOMENTUM</div>
+
+                    <h3>Productivity Score</h3>
+
+                    <div class="score-ring" id="overviewRing">
+
+                        <div>
+                            <strong id="overviewScore">0%</strong>
+                            <small>completion</small>
+                        </div>
+
+                    </div>
+
+                    <p id="overviewMotivation" class="muted center">
+                        Your progress starts with one task.
+                    </p>
+
+                    <button class="secondary-btn full"
+                            data-goto="progress">
+                        Explore Progress
+                    </button>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- TASK MANAGER -->
+
+        <section class="page" id="page-tasks">
+
+            <div class="section-intro">
+
+                <div>
+                    <div class="eyebrow">PLAN WITH PURPOSE</div>
+                    <h1>Task Manager</h1>
+
+                    <p class="muted">
+                        Capture what matters and give every task a deadline.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <article class="panel form-panel">
+
+                <h3 id="taskFormTitle">Create a Task</h3>
+
+                <form id="taskForm" class="input-grid">
+
+                    <div class="field wide">
+                        <label for="taskTitle">Task Title</label>
+
+                        <input id="taskTitle" type="text"
+                               placeholder="Finish programming assignment"
+                               maxlength="100" required>
+                    </div>
+
+
+                    <div class="field">
+                        <label for="taskDate">Submission Date</label>
+                        <input id="taskDate" type="date" required>
+                    </div>
+
+
+                    <div class="field">
+                        <label for="taskTime">Deadline Time</label>
+                        <input id="taskTime" type="time" required>
+                    </div>
+
+
+                    <div class="field wide">
+                        <label for="taskCategory">Category</label>
+
+                        <select id="taskCategory">
+                            <option>Study</option>
+                            <option>Assignment</option>
+                            <option>Revision</option>
+                            <option>Personal</option>
+                            <option>Project</option>
+                        </select>
+                    </div>
+
+
+                    <div class="field wide form-actions">
+
+                        <button class="primary-btn"
+                                type="submit" id="taskSubmit">
+                            Add Task ＋
+                        </button>
+
+                        <button class="secondary-btn hidden"
+                                type="button" id="cancelTaskEdit">
+                            Cancel Edit
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </article>
+
+
+            <article class="panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <div class="eyebrow">YOUR COMMITMENTS</div>
+                        <h3>All Tasks</h3>
+                    </div>
+
+                    <select id="taskFilter" class="filter-select">
+                        <option value="all">All Tasks</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                        <option value="overdue">Overdue</option>
+                    </select>
+
+                </div>
+
+                <div id="allTaskList" class="task-list empty-state">
+                    No tasks added yet.
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- PROGRESS PAGE -->
+
+        <section class="page" id="page-progress">
+
+            <div class="section-intro">
+                <div>
+                    <div class="eyebrow">MEASURE YOUR MOMENTUM</div>
+                    <h1>Progress Analytics</h1>
+                    <p class="muted">
+                        See how consistently you turn plans into action.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="progress-grid">
+
+                <article class="panel score-panel">
+
+                    <div class="eyebrow">OVERALL COMPLETION</div>
+
+                    <div class="big-score" id="progressBigScore">
+                        0%
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+
+                    <p id="progressRating" class="muted">
+                        Your rating will appear as you complete tasks.
+                    </p>
+
+                </article>
+
+
+                <article class="panel">
+
+                    <div class="eyebrow">COMPLETION BREAKDOWN</div>
+
+                    <h3>How You Work</h3>
+
+                    <div class="breakdown-row">
+                        <span>Early</span>
+                        <strong id="earlyCount">0</strong>
+                    </div>
+
+                    <div class="breakdown-row">
+                        <span>On Time</span>
+                        <strong id="onTimeCount">0</strong>
+                    </div>
+
+                    <div class="breakdown-row">
+                        <span>Late</span>
+                        <strong id="lateCount">0</strong>
+                    </div>
+
+                    <div class="breakdown-row">
+                        <span>Still Pending</span>
+                        <strong id="progressPending">0</strong>
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <article class="panel">
+
+                <div class="eyebrow">RECENT ACTIVITY</div>
+                <h3>Task History</h3>
+
+                <div id="historyList"
+                     class="compact-list empty-state">
+                    Complete a task to start building your history.
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- ROUTINE PLANNER -->
+
+        <section class="page" id="page-routine">
+
+            <div class="section-intro">
+                <div>
+                    <div class="eyebrow">DESIGN YOUR DAY</div>
+                    <h1>Routine & Study Planner</h1>
+                    <p class="muted">
+                        Build a realistic routine that supports your goals.
+                    </p>
+                </div>
+            </div>
+
+
+            <article class="panel form-panel">
+
+                <h3>Add a Routine Item</h3>
+
+                <form id="routineForm" class="input-grid">
+
+                    <div class="field wide">
+                        <label for="routineTitle">Activity</label>
+
+                        <input id="routineTitle"
+                               placeholder="Morning revision"
+                               maxlength="80" required>
+                    </div>
+
+
+                    <div class="field">
+                        <label for="routineTime">Start Time</label>
+                        <input id="routineTime" type="time" required>
+                    </div>
+
+
+                    <div class="field">
+                        <label for="routineDuration">
+                            Duration (Minutes)
+                        </label>
+
+                        <input id="routineDuration"
+                               type="number"
+                               min="5" max="600"
+                               value="30" required>
+                    </div>
+
+
+                    <div class="field wide">
+                        <label for="routineType">Type</label>
+
+                        <select id="routineType">
+                            <option>Study</option>
+                            <option>Break</option>
+                            <option>Personal</option>
+                            <option>Exercise</option>
+                        </select>
+                    </div>
+
+
+                    <div class="field wide">
+                        <button class="primary-btn" type="submit">
+                            Add to Routine ＋
+                        </button>
+                    </div>
+
+                </form>
+
+            </article>
+
+
+            <article class="panel">
+
+                <div class="eyebrow">YOUR DAILY FLOW</div>
+                <h3>My Routine</h3>
+
+                <div id="routineList"
+                     class="routine-list empty-state">
+                    Your routine is waiting to be planned.
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- PROFILE PAGE -->
+
+        <section class="page" id="page-profile">
+
+            <div class="section-intro">
+                <div>
+                    <div class="eyebrow">YOUR PERSONAL SPACE</div>
+                    <h1>My Profile</h1>
+                    <p class="muted">Make this space yours.</p>
+                </div>
+            </div>
+
+
+            <article class="panel profile-panel">
+
+                <div class="profile-cover"></div>
+
+                <div class="profile-main">
+
+                    <div class="avatar profile-avatar"
+                         id="profileAvatar">
+                        N
+                    </div>
+
+                    <div class="profile-heading">
+                        <h2 id="profileDisplayName">Student</h2>
+                        <p id="profileHandle" class="muted">@student</p>
+                    </div>
+
+                </div>
+
+
+                <form id="profileForm" class="input-grid profile-form">
+
+                    <div class="field wide">
+                        <label for="profileFullName">Display Name</label>
+                        <input id="profileFullName"
+                               maxlength="50" required>
+                    </div>
+
+
+                    <div class="field wide">
+                        <label for="profileBio">Bio</label>
+
+                        <textarea id="profileBio"
+                                  rows="3"
+                                  maxlength="240"
+                                  placeholder="A little about your goals...">
+                        </textarea>
+                    </div>
+
+
+                    <div class="field wide">
+                        <label for="avatarFile">Profile Picture</label>
+
+                        <input id="avatarFile" type="file"
+                               accept="image/png,image/jpeg,image/webp">
+
+                        <small class="hint">
+                            Choose a JPG, PNG or WEBP image up to 1 MB.
+                        </small>
+                    </div>
+
+
+                    <div class="field wide">
+                        <button class="primary-btn" type="submit">
+                            Save Profile
+                        </button>
+                    </div>
+
+                </form>
+
+
+                <div class="profile-stats">
+
+                    <div>
+                        <strong id="profileTaskCount">0</strong>
+                        <span>Total Tasks</span>
+                    </div>
+
+                    <div>
+                        <strong id="profileDoneCount">0</strong>
+                        <span>Completed</span>
+                    </div>
+
+                    <div>
+                        <strong id="profileScore">0%</strong>
+                        <span>Productivity</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- NOTEPAD -->
+
+        <section class="page" id="page-notepad">
+
+            <div class="section-intro">
+
+                <div>
+                    <div class="eyebrow">THOUGHTS, SAVED</div>
+                    <h1>My Notepad</h1>
+
+                    <p class="muted">
+                        Create little files for ideas, lecture notes and plans.
+                    </p>
+                </div>
+
+                <button class="primary-btn" id="newNoteBtn">
+                    ＋ New Note
+                </button>
+
+            </div>
+
+
+            <div class="notes-layout">
+
+                <article class="panel notes-list-panel">
+
+                    <div class="eyebrow">YOUR FILES</div>
+
+                    <div id="notesList"
+                         class="notes-list empty-state">
+                        No notes yet.
+                    </div>
+
+                </article>
+
+
+                <article class="panel note-editor">
+
+                    <input id="noteTitle"
+                           class="note-title"
+                           placeholder="Untitled note"
+                           maxlength="80">
+
+                    <textarea id="noteBody"
+                              class="note-body"
+                              placeholder="Start writing your thoughts here...">
+                    </textarea>
+
+
+                    <div class="note-footer">
+
+                        <span id="noteStatus" class="muted">
+                            Your notes are saved in this browser.
+                        </span>
+
+                        <div>
+                            <button class="secondary-btn"
+                                    id="deleteNoteBtn"
+                                    type="button">
+                                Delete
+                            </button>
+
+                            <button class="primary-btn"
+                                    id="saveNoteBtn"
+                                    type="button">
+                                Save Note
+                            </button>
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- REMINDERS -->
+
+        <section class="page" id="page-reminders">
+
+            <div class="section-intro">
+
+                <div>
+                    <div class="eyebrow">DON'T LET IT SLIP</div>
+                    <h1>Reminders</h1>
+
+                    <p class="muted">
+                        Set a nudge for something you don't want to forget.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <article class="panel form-panel">
+
+                <h3>Create a Reminder</h3>
+
+                <form id="reminderForm" class="input-grid">
+
+                    <div class="field wide">
+                        <label for="reminderTitle">Reminder</label>
+
+                        <input id="reminderTitle"
+                               placeholder="Submit assignment"
+                               maxlength="100" required>
+                    </div>
+
+
+                    <div class="field">
+                        <label for="reminderDate">Date</label>
+                        <input id="reminderDate" type="date" required>
+                    </div>
+
+
+                    <div class="field">
+                        <label for="reminderTime">Time</label>
+                        <input id="reminderTime" type="time" required>
+                    </div>
+
+
+                    <div class="field wide">
+                        <button class="primary-btn" type="submit">
+                            Save Reminder ＋
+                        </button>
+                    </div>
+
+                </form>
+
+            </article>
+
+
+            <article class="panel">
+
+                <div class="eyebrow">UPCOMING & PAST</div>
+                <h3>My Reminders</h3>
+
+                <div id="reminderList"
+                     class="compact-list empty-state">
+                    No reminders created yet.
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <footer class="app-footer">
+            NEXORA · Make time work for you.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
